@@ -22,7 +22,7 @@ export function AboutSection({ active }) {
 export function ProductsSection({ active }) {
   return <Section id="products" title="Products" className="service-page" active={active}>
     <div className="service-content"><p>아이디어를 직접 서비스로 구현하고 운영합니다. 기획부터 개발, 출시 후 개선까지 전 과정을 주도하며 사용자에게 다채로운 DX(Digital Experience)를 전하는 프로덕트를 제작합니다.</p><a className="contact-inquiry-link" href="/contact/">협업 문의하기 <span aria-hidden="true">↗</span></a></div>
-    <ProjectWork title="" category="service" label="자체 서비스 프로젝트 상세 보기" />
+    <ProjectWork title="" category="service" label="자체 서비스 프로젝트 상세 보기" /><br/><br/>
   </Section>;
 }
 
