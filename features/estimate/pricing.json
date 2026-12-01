@@ -1,0 +1,14 @@
+{
+  "prices": { "base": 290000, "page": 70000, "providedDesign": 50000, "customDesign": 100000, "customExtraPage": 30000, "animation": 30000, "interaction": 50000, "threeD": 100000, "seo": 100000, "auth": 300000, "socialLogin": 150000, "cms": 400000, "pg": 220000 },
+  "maintenance": { "basic": { "introduction": 19000, "functional": 49000 }, "standard": { "introduction": 39000, "functional": 79000 }, "pro": { "introduction": 59000, "functional": 99000 } },
+  "features": {
+    "threeD": { "title": "3D 효과", "description": "기본 구현 기준", "startingAt": true },
+    "seo": { "title": "기본 SEO 설정", "description": "제목·설명 메타 정보 · 사이트맵 · robots 설정" },
+    "db": { "title": "기본 DB · API 연동", "breakdownLabel": "DB · API 연동", "consultation": true },
+    "auth": { "title": "회원가입 · 로그인", "startingAt": true },
+    "socialLogin": { "title": "소셜 로그인", "breakdownLabel": "간편 로그인", "startingAt": true },
+    "cms": { "title": "관리자 페이지", "breakdownLabel": "관리자 페이지", "startingAt": true },
+    "pg": { "title": "결제 시스템 연동", "breakdownLabel": "카드 결제 (PG)", "startingAt": true },
+    "other": { "title": "기타", "breakdownLabel": "기타 기능", "consultation": true }
+  }
+}

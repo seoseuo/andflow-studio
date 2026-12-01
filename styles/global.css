@@ -1,0 +1,20 @@
+:root {
+  --paper: #fff;
+  --ink: #111411;
+  --muted: #5d625e;
+  --teal: #007f7b;
+  --teal-bright: #009d98;
+  --line: #d5d8d3;
+  --page: min(100% - 72px, 1320px);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Helvetica Neue", "Malgun Gothic", "Noto Sans KR", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+.visually-hidden { position: absolute!important; width: 1px!important; height: 1px!important; padding: 0!important; margin: -1px!important; overflow: hidden!important; clip-path: inset(50%); white-space: nowrap; border: 0!important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+html, body { max-width: 100%; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+button, a, .card { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+::selection { background: #b6e2db; color: var(--ink); }

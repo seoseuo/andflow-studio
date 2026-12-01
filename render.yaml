@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: andflow-studio
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./out
+    envVars:
+      - key: NODE_VERSION
+        value: 22.0.0
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
