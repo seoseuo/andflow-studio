@@ -4,6 +4,8 @@ import { features, additionalFeatures, prices, maintenance, formatWon } from './
 import pricing from './pricing.json';
 import CounterOption from './components/CounterOption';
 
+const maintenancePlanDescriptions = { basic: '점검 · 단순 수정 월 2회', standard: '점검 · 단순 수정 월 4회', pro: '점검 · 단순 수정 월 8회 · 경미한 UI 개선' };
+
 export default function Estimate() {
   return <>
     <header className="estimate-header">
@@ -45,7 +47,8 @@ export default function Estimate() {
       </fieldset>
 
       <fieldset className="estimate-options">
-        <legend><span>03</span> 기능 추가</legend>
+        <legend><span>03</span> 서비스 기능 및 연동</legend>
+        <p className="fieldset-description">선택한 기능의 시작 금액이 예상 제작비에 더해집니다. 기타 기능은 범위 확인 후 별도 안내합니다.</p>
         <div className="feature-grid">
           {additionalFeatures.map(({ value, title, description, price }) => <label className="option-card choice-card" key={value}>
             <input type="checkbox" name="feature" value={value} />
@@ -57,18 +60,18 @@ export default function Estimate() {
 
       <fieldset className="estimate-options maintenance-options">
         <legend><span>04</span> 월 운영 · 유지보수</legend>
-        
         <div className="maintenance-choice-grid">
-          <label className="option-card maintenance-choice"><input type="radio" name="maintenance" value="basic" /><span className="option-copy"><span className="option-title">Basic</span><span className="option-description">점검 · 단순 수정 월 2회</span><span className="plan-preview" data-plan-preview="basic">월 {formatWon(maintenance.basic.introduction)}</span></span></label>
-          <label className="option-card maintenance-choice recommended-plan"><input type="radio" name="maintenance" value="standard" defaultChecked /><span className="option-copy"><span className="option-title">Standard</span><span className="option-description">점검 · 단순 수정 월 4회</span><span className="plan-preview" data-plan-preview="standard">월 {formatWon(maintenance.standard.introduction)}</span></span></label>
-          <label className="option-card maintenance-choice"><input type="radio" name="maintenance" value="pro" /><span className="option-copy"><span className="option-title">Pro</span><span className="option-description">점검 · 단순 수정 월 8회 · 경미한 UI 개선</span><span className="plan-preview" data-plan-preview="pro">월 {formatWon(maintenance.pro.introduction)}</span></span></label>
+          {Object.entries(maintenance).map(([plan, prices]) => <label className={`option-card maintenance-choice ${plan === 'standard' ? 'recommended-plan' : ''}`} key={plan} data-maintenance-plan={plan}>
+            <input type="radio" name="maintenance" value={plan} defaultChecked={plan === 'standard'} />
+            <span className="option-copy"><span className="option-title"><span data-maintenance-type-label>소개형 웹 사이트</span> · {plan === 'basic' ? 'Basic' : plan === 'standard' ? 'Standard' : 'Pro'}</span><span className="option-description">{maintenancePlanDescriptions[plan]}</span><span className="plan-preview" data-maintenance-price>{formatWon(prices.introduction)} / 월</span></span>
+          </label>)}
         </div>
       </fieldset>
     </form>
 
     <section className="estimate-summary" aria-labelledby="summary-title">
       <div className="summary-heading"><h2 id="summary-title">예상 제작비</h2><div><span>최소</span> <output id="estimate-total" aria-live="polite">{formatWon(prices.base)}</output></div></div>
-      <p className="summary-monthly"><span id="estimate-monthly">월 운영비 {formatWon(maintenance.standard.introduction)}부터 · Standard</span><span id="estimate-type"></span></p>
+      <div className="summary-monthly"><strong id="estimate-monthly">소개형 웹 사이트 · Standard</strong><span id="estimate-selected-monthly">월 {formatWon(maintenance.standard.introduction)}</span></div>
       <p className="summary-consultation" id="estimate-consultation" hidden>선택한 백엔드 기능은 스펙 문의 후 진행하며, 위 제작비에 포함되지 않습니다.</p>
       <p className="summary-breakdown" id="estimate-breakdown"></p>
     
@@ -76,7 +79,7 @@ export default function Estimate() {
       <div style={{ fontSize: '12px' }}>
       <p>예상 금액은 부가세 별도 시작가입니다. 제작 중 수정은 횟수 제한 없이 요청하실 수 있으며, 추가 페이지·기능 등 작업 범위가 달라지면 일정과 비용을 사전에 안내합니다. <br/>
       상세 범위에 따라 최종 견적이 달라질 수 있습니다. 유지보수의 단순 수정은 기존 문구·이미지 교체와 제공받은 콘텐츠 게시 기준이며 신규 제작은 별도입니다.<br/>
-      소개형 사이트의 기본 호스팅은 월 운영비에서 추가됩니다. 기능형 사이트의 서버·DB 이용료, 도메인, 유료 서비스, 초과 트래픽 및 PG사 가입비·연관리비·결제 수수료는 별도입니다.</p>
+      소개형 웹 사이트의 기본 호스팅은 월 운영비에서 추가됩니다. 기능형 웹 사이트의 서버·DB 이용료, 도메인, 유료 서비스, 초과 트래픽 및 PG사 가입비·연관리비·결제 수수료는 별도입니다.</p>
       </div>
     </section>
 

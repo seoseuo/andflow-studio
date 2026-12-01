@@ -17,6 +17,7 @@ function calculateEstimate(selection = {}) {
   const design = ['base', 'provided', 'custom'].includes(selection.design) ? selection.design : 'base';
   const features = new Set(selection.features || []);
   const plan = Object.hasOwn(MAINTENANCE_PRICES, selection.maintenance) ? selection.maintenance : 'standard';
+  const maintenanceType = FUNCTIONAL_FEATURES.some(key => features.has(key)) ? 'functional' : 'introduction';
   const items = [{ label: '기본형 웹사이트', amount: ESTIMATE_PRICES.base }];
 
   if (pages) items.push({ label: `추가 페이지 ${pages}p`, amount: pages * ESTIMATE_PRICES.page });
@@ -29,12 +30,11 @@ function calculateEstimate(selection = {}) {
   }
 
   const consultation = CONSULTATION_FEATURES.filter(key => features.has(key)).map(key => FEATURE_LABELS[key]);
-  const functional = FUNCTIONAL_FEATURES.some(key => features.has(key));
-  const type = functional ? 'functional' : 'introduction';
   return {
     total: items.reduce((sum, item) => sum + item.amount, 0),
-    monthly: MAINTENANCE_PRICES[plan][type],
-    type,
+    monthly: MAINTENANCE_PRICES[plan],
+    maintenanceType,
+    selectedMonthly: MAINTENANCE_PRICES[plan][maintenanceType],
     plan,
     items,
     consultation,
@@ -55,10 +55,16 @@ if (typeof document !== 'undefined') {
       maintenance: form.elements.maintenance.value,
       features: [...form.querySelectorAll('input[name="feature"]:checked')].map(input => input.value),
     };
+    const hasFunctionalFeature = selection.features.some(key => FUNCTIONAL_FEATURES.includes(key));
     const estimate = calculateEstimate(selection);
     document.getElementById('estimate-total').textContent = formatWon(estimate.total);
-    document.getElementById('estimate-monthly').textContent = `월 운영비 ${formatWon(estimate.monthly)}부터 · ${planNames[estimate.plan]}`;
-    document.getElementById('estimate-type').textContent = estimate.type === 'functional' ? '기능형 기준' : '소개형 기준';
+    document.getElementById('estimate-monthly').textContent = `${estimate.maintenanceType === 'functional' ? '기능형 웹 사이트' : '소개형 웹 사이트'} · ${planNames[estimate.plan]}`;
+    document.getElementById('estimate-selected-monthly').textContent = `월 ${formatWon(estimate.selectedMonthly)}`;
+    document.querySelectorAll('[data-maintenance-plan]').forEach(card => {
+      const plan = card.dataset.maintenancePlan;
+      card.querySelector('[data-maintenance-type-label]').textContent = estimate.maintenanceType === 'functional' ? '기능형 웹 사이트' : '소개형 웹 사이트';
+      card.querySelector('[data-maintenance-price]').textContent = `${formatWon(MAINTENANCE_PRICES[plan][estimate.maintenanceType])} / 월`;
+    });
     document.getElementById('estimate-breakdown').textContent = [
       ...estimate.items.map(item => `${item.label} ${formatWon(item.amount)}${item.startingAt ? '부터' : ''}`),
       ...estimate.consultation.map(label => `${label}: 스펙 문의 후 진행`),
@@ -71,11 +77,6 @@ if (typeof document !== 'undefined') {
       card.classList.toggle('is-selected', counts[key] > 0);
       form.querySelector(`[data-counter="${key}"][data-delta="-1"]`).disabled = counts[key] === 0;
       form.querySelector(`[data-counter="${key}"][data-delta="1"]`).disabled = counts[key] === 99;
-    }
-    for (const plan of ['basic', 'standard', 'pro']) {
-      const typeLabel = estimate.type === 'functional' ? '기능형' : '소개형';
-      const amount = MAINTENANCE_PRICES[plan][estimate.type];
-      form.querySelector(`[data-plan-preview="${plan}"]`).textContent = `${typeLabel} 월 ${formatWon(amount)}`;
     }
   }
 

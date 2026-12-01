@@ -42,15 +42,16 @@
 .maintenance-choice input { flex: none; margin-top: 3px; }
 .maintenance-choice .option-copy { gap: 11px; }
 .maintenance-choice .option-title { font-size: 18px; }
-.plan-preview { margin-top: auto; color: var(--estimate-teal); font-size: 14px; font-weight: 600; line-height: 1.4; }
+.plan-preview { display: flex; flex-direction: column; gap: 4px; margin-top: auto; color: var(--estimate-teal); font-size: 13px; font-weight: 600; line-height: 1.4; }
 .estimate-summary { margin-top: 76px; padding: clamp(28px,4.3vw,46px); background: #fff; color: var(--ink); border: 1px solid var(--line); }
 .summary-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
 .summary-heading h2 { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; }
 .summary-heading div { text-align: right; white-space: nowrap; }
 .summary-heading div span { font-size: 20px; }
 .summary-heading output { font-size: clamp(39px,5vw,66px); font-weight: 550; letter-spacing: -.06em; }
-.summary-monthly { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 12px 0 0; color: #525a55; font-size: 16px; }
+.summary-monthly { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; margin: 12px 0 0; color: #525a55; font-size: 14px; }
 #estimate-monthly { color: var(--estimate-teal); }
+#estimate-selected-monthly { color: var(--estimate-teal); font-weight: 650; }
 .summary-breakdown { margin: 31px 0 0; padding-top: 24px; border-top: 1px solid #afb7b2; color: #58615b; font-size: 14px; line-height: 1.7; word-break: keep-all; }
 .estimate-notes { margin-top: 46px; color: var(--muted); }
 .estimate-notes h2 { margin: 0 0 20px; color: var(--ink); font-size: 18px; font-weight: 600; }
@@ -94,7 +95,7 @@
   .summary-heading div { text-align: left; }
   .summary-heading div span { font-size: 17px; }
   .summary-heading output { font-size: clamp(35px,9.2vw,51px); }
-  .summary-monthly { justify-content: flex-start; flex-wrap: wrap; font-size: 14px; }
+  .summary-monthly { align-items: flex-start; font-size: 14px; }
   .summary-breakdown { margin-top: 27px; padding-top: 20px; font-size: 13px; }
   .estimate-notes p { font-size: 13px; }
   .estimate-page footer { background: var(--paper); }
@@ -114,8 +115,4 @@
 .estimate-page .site-footer { color: #fff; }
 .stepper button { border-radius: 50%; }
 
-.maintenance-choice.recommended-plan,
-.maintenance-choice.recommended-plan:has(input:checked) { border-color: #225cff; background: #101116; color: #fff; }
-.recommended-plan .option-description { color: #b8bac4; }
-.recommended-plan .plan-preview { color: #fff; }
-.recommended-plan input { accent-color: #3972ff; }
+.recommended-plan { border-color: var(--teal); }
