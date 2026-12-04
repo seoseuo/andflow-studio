@@ -1,8 +1,14 @@
+import { networkInterfaces } from "node:os";
+
+const localAddresses = Object.values(networkInterfaces())
+  .flat()
+  .filter((address) => address?.family === "IPv4" && !address.internal)
+  .map((address) => address.address);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
   trailingSlash: true,
-  allowedDevOrigins: ['192.168.45.163'],
-  experimental: { agentUpgrade: 'security' },
+  allowedDevOrigins: [...new Set(localAddresses)],
+  experimental: { agentUpgrade: "security" },
 };
 export default nextConfig;

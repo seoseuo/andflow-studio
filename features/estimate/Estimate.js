@@ -1,92 +1,143 @@
-import Script from 'next/script';
-import SiteFooter from '../shared/SiteFooter';
-import { features, additionalFeatures, prices, maintenance, formatWon } from './data';
-import pricing from './pricing.json';
-import CounterOption from './components/CounterOption';
-
-const maintenancePlanDescriptions = { basic: '점검 · 단순 수정 월 2회', standard: '점검 · 단순 수정 월 4회', pro: '점검 · 단순 수정 월 8회 · 경미한 UI 개선' };
-
+"use client";
+import { useEffect, useState } from "react";
+import SiteFooter from "../shared/SiteFooter";
+import calculator from "./calculate.cjs";
+import QuoteOptions from "./components/QuoteOptions";
+import InquiryForm from "../inquiry/InquiryForm";
+const { calculateEstimate, formatWon } = calculator;
+const initialSelection = {
+  package: "introduction",
+  design: "base",
+  pages: 0,
+  animation: 0,
+  interaction: 0,
+  threeD: false,
+  features: [],
+  maintenance: "basic",
+  additionalRequest: "",
+  purpose: "",
+  users: "",
+  requirements: "",
+};
 export default function Estimate() {
-  return <>
-    <header className="estimate-header">
-<a className="estimate-back" href="/services/">← Services로 돌아가기</a>
-  <a className="estimate-logo" href="/" aria-label="ANDFLOW.studio 처음으로"><img className="header-logo" src="/andflow-logo.svg" alt="ANDFLOW.studio" /></a>
-</header>
-    <main className="estimate-main">
-<div className="estimate-layout">
-    <div className="estimate-intro">          
-    </div>
-
-    <form id="estimate-form">
-      <div className="estimate-base">
-        <div><h2>웹사이트 제작</h2><p>기본 디자인 3종 중 선택 · 3페이지 · 반응형 · 배포 포함</p></div>
-        <strong>{formatWon(prices.base)}</strong>
-      </div>
-
-      <fieldset className="estimate-options">
-        <legend><span>01</span> 페이지 개수 및 디자인</legend>
-        <CounterOption name="pages" title="추가 페이지" description={`1페이지당 +${formatWon(prices.page)}`} />
-        <div className="option-stack" role="radiogroup" aria-label="디자인 선택">
-          <label className="option-card choice-card"><input type="radio" name="design" value="base" defaultChecked /><span className="option-copy"><span className="option-title">기본 디자인</span><span className="option-description">준비된 3종 중 선택</span></span><span className="option-price">포함</span></label>
-          <label className="option-card choice-card"><input type="radio" name="design" value="provided" /><span className="option-copy"><span className="option-title">다른 디자인 적용</span><span className="option-description">제공된 디자인 기준</span></span><span className="option-price">+{formatWon(prices.providedDesign)}</span></label>
-          <label className="option-card choice-card"><input type="radio" name="design" value="custom" /><span className="option-copy"><span className="option-title">맞춤 디자인 제작</span><span className="option-description">기본 3페이지 · 추가 1페이지당 +{formatWon(prices.customExtraPage)}</span></span><span className="option-price">+{formatWon(prices.customDesign)}</span></label>
+  const [selection, setSelection] = useState(initialSelection);
+  const [inquiring, setInquiring] = useState(false);
+  useEffect(() => {
+    const desktop = matchMedia("(min-width: 701px)");
+    const chooseDefaultPlan = () => {
+      if (desktop.matches)
+        setSelection((previous) =>
+          previous.maintenance === "none"
+            ? { ...previous, maintenance: "basic" }
+            : previous,
+        );
+    };
+    chooseDefaultPlan();
+    desktop.addEventListener("change", chooseDefaultPlan);
+    return () => desktop.removeEventListener("change", chooseDefaultPlan);
+  }, []);
+  const [businessError, setBusinessError] = useState("");
+  const update = (key, value) =>
+    setSelection((previous) => ({ ...previous, [key]: value }));
+  const quote = calculateEstimate(selection);
+  const business = selection.package === "business";
+  return (
+    <>
+      <header className="estimate-header">
+        <a className="estimate-back text-link" href="/services/">
+          Custom Works로 돌아가기 ↗
+        </a>
+        <a
+          className="estimate-logo"
+          href="/"
+          aria-label="ANDFLOW.studio 처음으로"
+        >
+          <img
+            className="header-logo"
+            src="/andflow-logo.svg"
+            alt="ANDFLOW.studio"
+          />
+        </a>
+      </header>
+      <main className="estimate-main">
+        <div className="estimate-layout">
+          <h1 className="visually-hidden">문의</h1>
+          <div hidden={inquiring}>
+            <QuoteOptions
+              selection={selection}
+              update={update}
+              changePackage={(key) =>
+                setSelection({
+                  ...initialSelection,
+                  package: key,
+                  purpose: selection.purpose,
+                  additionalRequest: selection.additionalRequest,
+                })
+              }
+            />
+          </div>
+          <section className="estimate-summary" aria-labelledby="summary-title">
+            <div className="summary-heading">
+              <h2 id="summary-title">예상 제작비</h2>
+              <output aria-live="polite">
+                {quote.total === null
+                  ? "상담 후 견적"
+                  : `${formatWon(quote.total)}부터`}
+              </output>
+            </div>
+            <p>월 유지보수비: {formatWon(quote.monthly)} (제작비와 별도)</p>
+            <ul>
+              {quote.items.map((item) => (
+                <li key={item.label}>
+                  {item.label} × {item.quantity} · {formatWon(item.amount)}
+                  {item.startingAt ? "부터" : ""}
+                </li>
+              ))}
+              {quote.consultation.map((label) => (
+                <li key={label}>{label}</li>
+              ))}
+            </ul>
+            <p>
+              부가세 별도 시작가입니다. 도메인·호스팅·서버·DB·유료 API 등 외부
+              이용료는 별도이며, 최종 범위와 금액은 상담 후 확정합니다.
+            </p>
+            {businessError && !inquiring && <p role="alert">{businessError}</p>}
+            {!inquiring && (
+              <button
+                type="button"
+                className="pill summary-inquiry"
+                onClick={() => {
+                  if (
+                    business &&
+                    ["purpose", "users", "requirements"].some(
+                      (key) => !selection[key].trim(),
+                    )
+                  ) {
+                    setBusinessError(
+                      "서비스 목적·주요 사용자·필요 기능을 모두 입력해 주세요.",
+                    );
+                    document
+                      .querySelector(".business-fields textarea:invalid")
+                      ?.reportValidity();
+                    return;
+                  }
+                  setBusinessError("");
+                  setInquiring(true);
+                }}
+              >
+                문의하기
+              </button>
+            )}
+          </section>
+          <div hidden={!inquiring}>
+            <InquiryForm
+              selection={selection}
+              onBack={() => setInquiring(false)}
+            />
+          </div>
         </div>
-      </fieldset>
-
-      <fieldset className="estimate-options">
-        <legend><span>02</span> 페이지 효과</legend>
-        <div className="feature-grid">
-          <CounterOption name="animation" title="애니메이션" description={`1건당 +${formatWon(prices.animation)}`} />
-          <CounterOption name="interaction" title="인터랙션" description={`1건당 +${formatWon(prices.interaction)}`} />
-          {features.map(({ value, title, description, price }) => <label className="option-card choice-card" key={value}>
-            <input type="checkbox" name="feature" value={value} />
-            <span className="option-copy"><span className="option-title">{title}</span>{description && <span className="option-description">{description}</span>}</span>
-            <span className="option-price">{price}</span>
-          </label>)}
-        </div>
-      </fieldset>
-
-      <fieldset className="estimate-options">
-        <legend><span>03</span> 서비스 기능 및 연동</legend>
-        <p className="fieldset-description">선택한 기능의 시작 금액이 예상 제작비에 더해집니다. 기타 기능은 범위 확인 후 별도 안내합니다.</p>
-        <div className="feature-grid">
-          {additionalFeatures.map(({ value, title, description, price }) => <label className="option-card choice-card" key={value}>
-            <input type="checkbox" name="feature" value={value} />
-            <span className="option-copy"><span className="option-title">{title}</span>{description && <span className="option-description">{description}</span>}</span>
-            <span className="option-price">{price}</span>
-          </label>)}
-        </div>
-      </fieldset>
-
-      <fieldset className="estimate-options maintenance-options">
-        <legend><span>04</span> 월 운영 · 유지보수</legend>
-        <div className="maintenance-choice-grid">
-          {Object.entries(maintenance).map(([plan, prices]) => <label className={`option-card maintenance-choice ${plan === 'standard' ? 'recommended-plan' : ''}`} key={plan} data-maintenance-plan={plan}>
-            <input type="radio" name="maintenance" value={plan} defaultChecked={plan === 'standard'} />
-            <span className="option-copy"><span className="option-title"><span data-maintenance-type-label>소개형 웹 사이트</span> · {plan === 'basic' ? 'Basic' : plan === 'standard' ? 'Standard' : 'Pro'}</span><span className="option-description">{maintenancePlanDescriptions[plan]}</span><span className="plan-preview" data-maintenance-price>{formatWon(prices.introduction)} / 월</span></span>
-          </label>)}
-        </div>
-      </fieldset>
-    </form>
-
-    <section className="estimate-summary" aria-labelledby="summary-title">
-      <div className="summary-heading"><h2 id="summary-title">예상 제작비</h2><div><span>최소</span> <output id="estimate-total" aria-live="polite">{formatWon(prices.base)}</output></div></div>
-      <div className="summary-monthly"><strong id="estimate-monthly">소개형 웹 사이트 · Standard</strong><span id="estimate-selected-monthly">월 {formatWon(maintenance.standard.introduction)}</span></div>
-      <p className="summary-consultation" id="estimate-consultation" hidden>선택한 백엔드 기능은 스펙 문의 후 진행하며, 위 제작비에 포함되지 않습니다.</p>
-      <p className="summary-breakdown" id="estimate-breakdown"></p>
-    
-      <h3 id="estimate-notes-title">안내 사항</h3>
-      <div style={{ fontSize: '12px' }}>
-      <p>예상 금액은 부가세 별도 시작가입니다. 제작 중 수정은 횟수 제한 없이 요청하실 수 있으며, 추가 페이지·기능 등 작업 범위가 달라지면 일정과 비용을 사전에 안내합니다. <br/>
-      상세 범위에 따라 최종 견적이 달라질 수 있습니다. 유지보수의 단순 수정은 기존 문구·이미지 교체와 제공받은 콘텐츠 게시 기준이며 신규 제작은 별도입니다.<br/>
-      소개형 웹 사이트의 기본 호스팅은 월 운영비에서 추가됩니다. 기능형 웹 사이트의 서버·DB 이용료, 도메인, 유료 서비스, 초과 트래픽 및 PG사 가입비·연관리비·결제 수수료는 별도입니다.</p>
-      </div>
-    </section>
-
-  </div>
-</main>
-    <SiteFooter />
-    <script id="estimate-pricing" type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricing).replace(/</g, "\\u003c") }} />
-    <Script src="/estimate.js" strategy="afterInteractive" />
-  </>;
+      </main>
+      <SiteFooter />
+    </>
+  );
 }

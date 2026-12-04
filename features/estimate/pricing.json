@@ -1,14 +1,113 @@
 {
-  "prices": { "base": 290000, "page": 70000, "providedDesign": 50000, "customDesign": 100000, "customExtraPage": 30000, "animation": 30000, "interaction": 50000, "threeD": 100000, "seo": 100000, "auth": 300000, "socialLogin": 150000, "cms": 400000, "pg": 220000 },
-  "maintenance": { "basic": { "introduction": 19000, "functional": 49000 }, "standard": { "introduction": 39000, "functional": 79000 }, "pro": { "introduction": 59000, "functional": 99000 } },
+  "packages": {
+    "introduction": {
+      "title": "소개·랜딩 웹사이트",
+      "price": 290000,
+      "description": "포트폴리오, 회사·브랜드 소개, 매장 안내, 상품 홍보, 이벤트",
+      "included": "3페이지 포함"
+    },
+    "cms": {
+      "title": "콘텐츠 관리 웹사이트(CMS)",
+      "price": 890000,
+      "description": "작업물, 공지사항, 블로그, 자료 아카이브, 상품 카탈로그, 쇼핑몰 (주문·결제 등 판매 기능 별도 협의)",
+      "included": "방문자: 홈, 소개, 콘텐츠 목록, 콘텐츠 상세, 문의 안내 5개 · 관리자: 로그인, 콘텐츠 관리, 콘텐츠 작성·수정 3개"
+    },
+    "business": {
+      "title": "맞춤형 비즈니스",
+      "price": null,
+      "description": "맞춤 업무 시스템, 예약, 매칭 등",
+      "included": "상담 후 범위와 견적을 안내합니다."
+    }
+  },
+  "prices": {
+    "base": 290000,
+    "page": 70000,
+    "providedDesign": 70000,
+    "customDesign": 150000,
+    "animation": 30000,
+    "interaction": 50000,
+    "threeD": 100000
+  },
+  "maintenance": {
+    "none": {
+      "introduction": 0,
+      "cms": 0
+    },
+    "basic": {
+      "introduction": 29000,
+      "cms": 59000
+    },
+    "standard": {
+      "introduction": 49000,
+      "cms": 99000
+    },
+    "pro": {
+      "introduction": 79000,
+      "cms": 129000
+    }
+  },
   "features": {
-    "threeD": { "title": "3D 효과", "description": "기본 구현 기준", "startingAt": true },
-    "seo": { "title": "기본 SEO 설정", "description": "제목·설명 메타 정보 · 사이트맵 · robots 설정" },
-    "db": { "title": "기본 DB · API 연동", "breakdownLabel": "DB · API 연동", "consultation": true },
-    "auth": { "title": "회원가입 · 로그인", "startingAt": true },
-    "socialLogin": { "title": "소셜 로그인", "breakdownLabel": "간편 로그인", "startingAt": true },
-    "cms": { "title": "관리자 페이지", "breakdownLabel": "관리자 페이지", "startingAt": true },
-    "pg": { "title": "결제 시스템 연동", "breakdownLabel": "카드 결제 (PG)", "startingAt": true },
-    "other": { "title": "기타", "breakdownLabel": "기타 기능", "consultation": true }
+    "form": {
+      "title": "문의·상담 폼",
+      "price": 100000,
+      "packages": ["introduction", "cms"],
+      "description": "입력 최대 5개 · 필수값 검사 · 개인정보 동의 · 지정 이메일 전달 · 완료 안내. 관리자 조회·보관 별도."
+    },
+    "search": {
+      "title": "방문자용 콘텐츠 검색",
+      "price": 100000,
+      "packages": ["cms"],
+      "startingAt": true,
+      "description": "키워드로 등록된 콘텐츠를 찾아볼 수 있도록 검색 기능을 추가합니다."
+    },
+    "filter": {
+      "title": "카테고리 분류·필터",
+      "price": 100000,
+      "packages": ["cms"],
+      "startingAt": true,
+      "description": "콘텐츠를 카테고리로 나누고 원하는 분류만 모아볼 수 있게 합니다."
+    },
+    "files": {
+      "title": "첨부파일 업로드·다운로드",
+      "price": 100000,
+      "packages": ["cms"],
+      "startingAt": true,
+      "description": "콘텐츠에 파일을 첨부하고 방문자가 내려받을 수 있게 합니다. 파일 종류·용량은 협의합니다."
+    },
+    "visibility": {
+      "title": "임시저장·공개·비공개 설정",
+      "price": 50000,
+      "packages": ["cms"],
+      "startingAt": true,
+      "description": "작성 중인 내용을 임시저장하고 방문자에게 공개할지 설정할 수 있습니다."
+    },
+    "order": {
+      "title": "상단 고정·노출 순서 지정",
+      "price": 50000,
+      "packages": ["cms"],
+      "startingAt": true,
+      "description": "중요한 콘텐츠를 상단에 고정하거나 목록에 표시되는 순서를 조정합니다."
+    },
+    "banner": {
+      "title": "홈 배너·소개 문구 관리",
+      "price": 150000,
+      "packages": ["cms"],
+      "startingAt": true,
+      "description": "관리자 화면에서 홈 배너와 소개 문구를 직접 변경할 수 있게 합니다."
+    },
+    "admins": {
+      "title": "관리자 추가·권한 구분",
+      "price": 200000,
+      "packages": ["cms"],
+      "startingAt": true,
+      "description": "운영 담당자를 추가하고 담당자별 접근·관리 권한을 구분합니다."
+    },
+    "migration": {
+      "title": "기존 콘텐츠 일괄 이전",
+      "price": 100000,
+      "packages": ["cms"],
+      "startingAt": true,
+      "description": "기존 글·이미지 등을 새 사이트로 옮깁니다. 원본 형식과 이전 분량은 확인 후 협의합니다."
+    }
   }
 }

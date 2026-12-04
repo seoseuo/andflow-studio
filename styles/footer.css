@@ -1,0 +1,98 @@
+/* Studio와 견적 화면이 함께 사용하는 푸터. theme에 따라 로고와 배경을 맞춥니다. */
+.site-footer {
+  background: var(--footer-background);
+  color: var(--footer-text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.footer-light {
+  --footer-background: #fff;
+  --footer-text: #080808;
+}
+
+.footer-dark {
+  --footer-background: #000;
+  --footer-text: #fff;
+}
+
+.footer-brand {
+  --footer-background: #007f7b;
+  --footer-text: #fff;
+}
+
+.footer-inner {
+  display: grid;
+  gap: 10px;
+  width: min(var(--footer-width, 1320px), calc(100% - var(--footer-gutter, 36px) * 2));
+  margin-inline: auto;
+  padding-block: 36px 24px;
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.footer-logo {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.footer-name,
+.footer-description,
+.footer-copyright {
+  margin: 0;
+  font-weight: 400;
+}
+
+.footer-name {
+  font-size: 15px;
+}
+
+.footer-description {
+  max-width: 280px;
+  font-size: 13px;
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap:0px;
+  min-width: 0;
+  font-style: normal;
+}
+
+.footer-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.footer-contact a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.footer-copyright {
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  font-size: 12px;
+}
+
+.site-footer :focus-visible {
+  outline-color: currentColor;
+}
+
+@media (max-width: 700px) {
+  .site-footer {
+    --footer-gutter: 22px;
+  }
+
+  .footer-inner {
+    padding-block: 30px calc(22px + env(safe-area-inset-bottom));
+  }
+
+  .footer-logo {
+    width: 200px;
+  }
+}

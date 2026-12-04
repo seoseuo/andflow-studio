@@ -1,8 +1,8 @@
-import Studio from '../../../features/studio/Studio';
-import { metadataFor } from '../../../config/site';
+import Studio from "../../../features/studio/Studio";
+import { metadataFor } from "../../../config/site";
 
-export const metadata = metadataFor('products');
+export const metadata = metadataFor("inHouseServices");
 
-export default function ProductsPage() {
-  return <Studio page="products" />;
+export default function InHouseServicesPage() {
+  return <Studio page="inHouseServices" />;
 }
