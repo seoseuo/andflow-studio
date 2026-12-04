@@ -88,7 +88,8 @@
 
 /* 3. 헤더 — PC 링크 / 모바일 펼침 메뉴 */
 .studio-header {
-  position: relative;
+  position: absolute;
+  inset: 0 0 auto;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -99,6 +100,11 @@
   background: var(--header-background, #fff);
   color: var(--header-text, #080808);
   font-weight: var(--font-heading);
+  transition: transform 0.3s ease;
+}
+
+.studio-header.header-hidden:not(.menu-open) {
+  transform: translateY(-100%);
 }
 
 .studio-header > a {
@@ -136,10 +142,10 @@
   text-decoration: underline;
 }
 
-/* 4. 슬라이드 뷰포트 — 각 페이지 안에서 세로 스크롤 */
+/* 4. 페이지 뷰포트 — 각 페이지 안에서 세로 스크롤 */
 .studio-page > main {
   position: relative;
-  height: calc(100% - var(--header-height));
+  height: 100%;
   isolation: isolate;
   overflow: hidden;
 }
@@ -151,6 +157,7 @@
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior-y: contain;
+  padding-top: var(--header-height);
   background: var(--surface);
   color: var(--text);
 }
@@ -183,27 +190,6 @@
 
 .studio-page.motion-ready .reveal.is-visible {
   opacity: 1;
-}
-
-/* PC: 콘텐츠는 헤더 아래에서 시작해, 스크롤할 때 헤더 뒤로 지나갑니다. */
-@media (min-width: 701px) {
-  .studio-header {
-    position: absolute;
-    inset: 0 0 auto;
-    transition: transform 0.3s ease;
-  }
-
-  .studio-header.header-hidden {
-    transform: translateY(-100%);
-  }
-
-  .studio-page > main {
-    height: 100%;
-  }
-
-  .studio-section {
-    padding-top: var(--header-height);
-  }
 }
 
 .page-content {
@@ -296,13 +282,9 @@
 
 .project-image {
   width: 100%;
-  aspect-ratio: 1.4;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
   background: #a3a3a3;
-}
-
-.project-grid .project-image {
-  aspect-ratio: 2 / 1;
 }
 
 .project-image--black {
@@ -461,10 +443,6 @@
   font-style: normal;
 }
 
-.contact-page a {
-  text-decoration: none;
-}
-
 /* 9. 모바일 — 700px 이하 */
 @media (max-width: 700px) {
   .studio-page {
@@ -475,14 +453,7 @@
   }
 
   .studio-header {
-    position: absolute;
-    inset: 0 0 auto;
     padding-top: env(safe-area-inset-top);
-    transition: transform 0.3s ease;
-  }
-
-  .studio-header.header-hidden:not(.menu-open) {
-    transform: translateY(-100%);
   }
 
   .studio-header > a,
@@ -552,8 +523,7 @@
     transform: translateY(0);
   }
 
-  .studio-header nav a,
-  .studio-header nav a[data-page="home"] {
+  .studio-header nav a {
     display: block;
     padding-block: 10px;
     font-size: clamp(22px, 6vw, 30px);
@@ -660,9 +630,6 @@
     font-size: clamp(19px, 5.5vw, 28px);
   }
 
-  .studio-page > main { height: 100%; }
-
-  .studio-section { padding-top: var(--header-height); }
 }
 
 /* 10. 동작 — 페이지 전환과 모션 감소 설정 */

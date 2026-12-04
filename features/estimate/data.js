@@ -1,7 +1,6 @@
-import pricing from "./pricing.json";
-export const formatWon = (amount) =>
-  `${new Intl.NumberFormat("ko-KR").format(amount)}원`;
-export const { prices, maintenance } = pricing;
+import calculator from "./calculate.cjs";
+
+export const { formatWon } = calculator;
 
 export const optionDescriptions = {
   base: "준비된 세 가지 디자인 중 하나를 선택해 제작합니다.",

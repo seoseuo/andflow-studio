@@ -1,17 +1,11 @@
 services:
   - type: web
     name: andflow-studio
-    runtime: node
+    runtime: static
     buildCommand: npm ci && npm run build
-    startCommand: npm run start -- --hostname 0.0.0.0 --port $PORT
+    staticPublishPath: ./out
     envVars:
       - key: NODE_VERSION
         value: 22.0.0
       - key: NEXT_PUBLIC_SITE_URL
         sync: false
-      - key: RESEND_API_KEY
-        sync: false
-      - key: INQUIRY_FROM_EMAIL
-        sync: false
-      - key: INQUIRY_TO_EMAIL
-        value: andflow.studio.dev@gmail.com

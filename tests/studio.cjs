@@ -10,11 +10,6 @@ function setup(mobile = false, reducedMotion = false) {
       this.listeners = {};
       this.attrs = {};
       this.scrollTop = 0;
-      this.clientHeight = 700;
-      this.scrollHeight = 700;
-      this.offsetLeft = 0;
-      this.offsetWidth = 100;
-      this.style = { setProperty: (key, value) => (this.attrs[key] = value) };
       this.classes = new Set();
       this.classList = {
         add: (x) => this.classes.add(x),
@@ -32,36 +27,13 @@ function setup(mobile = false, reducedMotion = false) {
     removeAttribute(k) {
       delete this.attrs[k];
     }
-    querySelector(s) {
-      return node(s);
-    }
     closest() {
       return null;
     }
     getAttribute(k) {
       return this.attrs[k];
     }
-    getAnimations() {
-      return [];
-    }
-    animate(keyframes, options) {
-      this.animations = [...(this.animations || []), { keyframes, options }];
-      return { cancel() {} };
-    }
     focus() {}
-    append() {}
-    remove() {}
-    scrollIntoView(options) {
-      this.scrolledIntoView = options;
-    }
-    getBoundingClientRect() {
-      return {
-        top: this.top ?? 0,
-        left: this.offsetLeft,
-        width: this.offsetWidth,
-        height: 120,
-      };
-    }
   }
   const node = (s) => {
     if (!nodes.has(s)) nodes.set(s, new Element());
@@ -71,8 +43,6 @@ function setup(mobile = false, reducedMotion = false) {
   const links = Array.from({ length: 4 }, (_, i) => {
     const e = new Element();
     e.dataset.page = ["home", "inHouseServices", "customWorks", "contact"][i];
-    e.offsetLeft = i * 150;
-    e.offsetWidth = 150;
     return e;
   });
   const paths = ["/", "/products/", "/services/", "/contact/"];
@@ -105,10 +75,7 @@ function setup(mobile = false, reducedMotion = false) {
     querySelectorAll: (s) =>
       s === "main > section" ? sections : s === "nav a" ? links : [],
     getElementById: node,
-    createElement: () => new Element(),
-    addEventListener() {},
     body: new Element(),
-    fonts: { ready: Promise.resolve() },
     activeElement: null,
   };
   vm.runInNewContext(fs.readFileSync("public/studio.js", "utf8"), {
@@ -118,7 +85,6 @@ function setup(mobile = false, reducedMotion = false) {
     History,
     performance: { now: () => now },
     matchMedia: (query) => ({ matches: query.includes("max-width") ? mobile : reducedMotion, addEventListener() {} }),
-    sessionStorage: { getItem: () => "shown" },
     addEventListener: (n, f) => (events[n] = f),
     setTimeout: (callback, delay) => {
       const id = nextTimerId++;
@@ -126,12 +92,7 @@ function setup(mobile = false, reducedMotion = false) {
       return id;
     },
     clearTimeout: (id) => timers.delete(id),
-    ResizeObserver: class {
-      observe() {}
-    },
-    URLSearchParams,
-    innerHeight: 700,
-    window: { innerHeight: 700 },
+    window: {},
   });
   const fire = (element, name, props = {}) => {
     let prevented = false;
@@ -258,7 +219,7 @@ test("mobile menu changes pages with a fade and no slide offset", () => {
   assert.equal(s.sections[1].attrs["--enter-x"], undefined);
 });
 
-test("browser back updates the slide even when Next replaces the custom history marker", () => {
+test("browser back updates the page even when Next replaces the custom history marker", () => {
   const s = setup();
   s.fire(s.links[2], "click");
   s.location.pathname = "/";

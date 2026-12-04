@@ -9,7 +9,7 @@
   const mobile = matchMedia("(max-width: 700px)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const routeData = JSON.parse(document.getElementById("studio-routes").textContent);
-  const slideDuration = 3000;
+  const transitionDuration = 3000;
   let current = routeIndex();
   let transitionTimer;
   let headerTimer;
@@ -67,14 +67,10 @@
     }, { passive: true });
   });
 
-  // The four server-rendered pages share one document and keep their own scroll areas.
+  // The four pages share one document and keep their own scroll areas.
   function routeIndex() {
-    const segment = location.pathname.split("/").filter(Boolean)[0];
-    if (segment === "archive" || segment === "portfolio") {
-      return new URLSearchParams(location.search).get("filter") === "custom" ? 2 : 1;
-    }
-    const aliases = { about: 0, own: 1, products: 1, custom: 2, services: 2 };
-    return aliases[segment] ?? Math.max(0, names.indexOf(segment || "home"));
+    const path = location.pathname.replace(/\/?$/, "/");
+    return Math.max(0, paths.indexOf(path));
   }
 
   function closeMenu({ restoreFocus = false } = {}) {
@@ -156,8 +152,8 @@
         header.dataset.page = names[next];
         updateActiveLink(next);
       }, 1000);
-      transitionUntil = performance.now() + slideDuration;
-      transitionTimer = setTimeout(finishTransition, slideDuration);
+      transitionUntil = performance.now() + transitionDuration;
+      transitionTimer = setTimeout(finishTransition, transitionDuration);
     }
 
     if (!transition) updateActiveLink(next);

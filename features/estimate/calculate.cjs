@@ -10,22 +10,17 @@ function calculateEstimate(selection = {}) {
   const pkg = pricing.packages[packageKey];
   if (packageKey === "business")
     return {
-      packageKey,
       total: null,
       monthly: 0,
-      plan: "none",
       items: [],
       consultation: ["맞춤형 비즈니스: 상담 후 견적"],
     };
-  const items = [
-    { label: pkg.title, quantity: 1, unitPrice: pkg.price, amount: pkg.price },
-  ];
+  const items = [{ label: pkg.title, quantity: 1, amount: pkg.price }];
   const add = (label, count, unitPrice, startingAt = false) => {
     if (count)
       items.push({
         label,
         quantity: count,
-        unitPrice,
         amount: count * unitPrice,
         startingAt,
       });
@@ -59,10 +54,8 @@ function calculateEstimate(selection = {}) {
     ? selection.maintenance
     : "none";
   return {
-    packageKey,
     total: items.reduce((sum, item) => sum + item.amount, 0),
     monthly: pricing.maintenance[plan][packageKey],
-    plan,
     items,
     consultation: selection.additionalRequest?.trim()
       ? ["추가 기능 문의: 내용 확인 후 별도 견적 (자동 합산 제외)"]

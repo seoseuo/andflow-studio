@@ -7,6 +7,7 @@ const localAddresses = Object.values(networkInterfaces())
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "export",
   trailingSlash: true,
   allowedDevOrigins: [...new Set(localAddresses)],
   experimental: { agentUpgrade: "security" },

@@ -20,7 +20,6 @@
     }
   },
   "prices": {
-    "base": 290000,
     "page": 70000,
     "providedDesign": 70000,
     "customDesign": 150000,
