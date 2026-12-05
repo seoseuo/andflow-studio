@@ -57,7 +57,10 @@ export default function Estimate() {
       </header>
       <main className="estimate-main">
         <div className="estimate-layout">
-          <h1 className="visually-hidden">문의</h1>
+          <header className="estimate-intro">
+            <h1>프로젝트 견적 살펴보기</h1>
+            <p>필요한 항목을 고르면 예상 제작비를 확인할 수 있어요. 최종 범위와 금액은 상담 후 확정합니다.</p>
+          </header>
           <div>
             <QuoteOptions
               selection={selection}

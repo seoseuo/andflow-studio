@@ -28,9 +28,14 @@ export const pages = {
     path: "/contact/",
   },
   estimate: {
-    title: "문의 — ANDFLOW.studio",
+    title: "견적 계산 — ANDFLOW.studio",
     description: sharedDescription,
     path: "/estimate/",
+  },
+  ask: {
+    title: "맞춤 제작 문의 — ANDFLOW.studio",
+    description: "아이디어를 편하게 들려주세요. 기획과 필요한 기능은 ANDFLOW가 함께 정리합니다.",
+    path: "/ask/",
   },
 };
 export function metadataFor(key) {
@@ -40,6 +45,7 @@ export function metadataFor(key) {
     title,
     description,
     alternates: { canonical: url },
+    ...(key === "estimate" ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: shareTitle,
       description,

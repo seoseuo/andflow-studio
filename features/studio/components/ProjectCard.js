@@ -6,7 +6,7 @@ export default function ProjectCard({ title, category, image, tone = "gray", chi
       </div>
       <h3>{title}</h3>
       <p className="project-category">{category}</p>
-      <p className="project-description">{children}</p>
+      {children && <p className="project-description">{children}</p>}
     </article>
   );
 }

@@ -21,11 +21,10 @@ function PageSection({ id, title, theme = "light", active, children }) {
 export function HomeSection({ active }) {
   return (
     <PageSection id="home" title="ANDFLOW" active={active}>
-      <div className="home-intro theme-brand">
+      <div className="home-intro">
         <div className="container">
-          <h1 className="visually-hidden">ANDFLOW.studio</h1>
-          <p className="intro-lead">ANDFLOW는 하나의 결과물에 머무르지 않고,<br/>또 다른 시도와 서비스로 이어짐을 의미합니다.</p>
-          <p className="intro-body">기획 · 설계부터 개발·출시·운영까지 그리고 목적과 비즈니스의 맥락을 이해하고 제작하는 웹·앱 개발 스튜디오입니다.<br/>새로운 시작이 누군가의 기억에 닿기까지, 기술과 경험으로 그 여정을 함께하겠습니다.</p>
+          <h1 className="intro-lead">하나의 결과에서 멈추지 않고,<br />다음 시도와 서비스로 이어지는 흐름.</h1>
+          <p className="intro-body">새로운 시도가 누군가의 일상에 닿고, 비즈니스의 다음 기회로 이어지기를 바랍니다. ANDFLOW는 서비스가 필요한 이유부터 살피고 기획·설계, 개발, 출시와 운영을 함께합니다. 사용자에게는 오래 남는 경험을, 비즈니스에는 계속 발전시킬 수 있는 기반을 만듭니다.</p>
         </div>
       </div>
       <div className="container">
@@ -68,9 +67,9 @@ export function HomeSection({ active }) {
               <div className="portfolio-landscape" />
               <div className="portfolio-portrait" />
               <div className="portfolio-copy">
-                <h3>할미</h3>
-                <p className="project-category">자체 서비스, 가족 소통 서비스, 모바일 앱</p>
-                <p className="project-description">할머니·할아버지가 버튼 몇 번으로 가족에게 마음을 전할 수 있는 서비스입니다.<br />멀리 있는 가족도 사진과 메시지로 일상을 나눌 수 있도록 돕습니다.</p>
+                <h3>모아</h3>
+                <p className="project-category">가상 프로젝트 · 자체 서비스, 기록 앱</p>
+                <p className="project-description">흩어진 사진과 짧은 메모를 한곳에 모아 일상의 장면을 기록하는 앱입니다.<br />하루의 기억을 다시 꺼내 보기 쉽게 정리합니다.</p>
               </div>
             </div>
           </div>
@@ -87,21 +86,13 @@ export function InHouseServicesSection({ active }) {
         <h1 className="visually-hidden">In—House Services</h1>
         <div className="project-grid">
           <ProjectCard title="할미" category="자체 서비스, 가족 소통 서비스, 모바일 앱">
-                  할머니·할아버지가 버튼 몇 번으로 가족에게 마음을 전할 수 있는 서비스입니다.<br />
-                  멀리 있는 가족도 사진과 메시지로 일상을 나눌 수 있도록 돕습니다.
-                </ProjectCard>
-          <ProjectCard title="할미" category="자체 서비스, 가족 소통 서비스, 모바일 앱">
-                  할머니·할아버지가 버튼 몇 번으로 가족에게 마음을 전할 수 있는 서비스입니다.<br />
-                  멀리 있는 가족도 사진과 메시지로 일상을 나눌 수 있도록 돕습니다.
-                </ProjectCard>
-          <ProjectCard title="할미" category="자체 서비스, 가족 소통 서비스, 모바일 앱">
-                  할머니·할아버지가 버튼 몇 번으로 가족에게 마음을 전할 수 있는 서비스입니다.<br />
-                  멀리 있는 가족도 사진과 메시지로 일상을 나눌 수 있도록 돕습니다.
-                </ProjectCard>
-          <ProjectCard title="할미" category="자체 서비스, 가족 소통 서비스, 모바일 앱">
-                  할머니·할아버지가 버튼 몇 번으로 가족에게 마음을 전할 수 있는 서비스입니다.<br />
-                  멀리 있는 가족도 사진과 메시지로 일상을 나눌 수 있도록 돕습니다.
-                </ProjectCard>
+            할머니·할아버지가 버튼 몇 번으로 가족에게 마음을 전할 수 있는 서비스입니다.<br />
+            멀리 있는 가족도 사진과 메시지로 일상을 나눌 수 있도록 돕습니다.
+          </ProjectCard>
+          <ProjectCard title="모아" category="가상 프로젝트 · 자체 서비스, 기록 앱">
+            흩어진 사진과 짧은 메모를 한곳에 모아 일상의 장면을 기록하는 앱입니다.<br />
+            하루의 기억을 다시 꺼내 보기 쉽게 정리합니다.
+          </ProjectCard>
         </div>
       </div>
     </PageSection>
@@ -112,9 +103,14 @@ export function CustomWorksSection({ active }) {
   return (
     <PageSection id="customWorks" title="Custom Works" active={active}>
       <div className="container custom-page">
-        <h1 className="visually-hidden">Custom Works</h1>
-        <p className="custom-intro">클라이언트의 목적과 비즈니스의 맥락을 정확히 이해하고 설계하는 것에서 출발해, 불필요한 과정과 비용은 덜어내고 필요한 기능과 완성도에 집중합니다.</p>
-        <a className="inquiry-link" href="/contact/" data-route>문의하기</a>
+        <header className="custom-heading">
+          <h1 className="visually-hidden">Custom Works</h1>
+          <p className="custom-intro">클라이언트의 목적과 비즈니스의 맥락을 정확히 이해하고 설계하는 것에서 출발해, 불필요한 과정과 비용은 덜어내고 필요한 기능과 완성도에 집중합니다.</p>
+          <div className="custom-actions">
+            <a className="inquiry-link" href="/ask/">맞춤 제작 문의하기</a>
+            <a className="projects-anchor" href="#custom-projects">프로젝트 보기 ↓</a>
+          </div>
+        </header>
         <ol className="principle-grid">
           <li>
             <span className="principle-number">01 ·</span>
@@ -132,14 +128,12 @@ export function CustomWorksSection({ active }) {
             <p>단계별 작업 현황과 결과물을 공유해 진행 상황을 확인할 수 있도록 합니다. 일정이나 범위에 변화가 생기면 미리 안내하고, 의견을 나누며 다음 단계를 결정합니다.</p>
           </li>
         </ol>
-        <div className="project-grid">
+        <div className="project-grid" id="custom-projects">
           <ProjectCard title="score&code" category="Visual Portfolio, 랜딩 페이지">
-            할머니·할아버지가 버튼 몇 번으로 가족에게 마음을 전할 수 있는 서비스입니다.<br />
-            멀리 있는 가족도 사진과 메시지로 일상을 나눌 수 있도록 돕습니다.
+            작업을 보여주는 비주얼 포트폴리오와 랜딩 페이지입니다.
           </ProjectCard>
-          <ProjectCard title="Design Baum" category="자체 서비스, 가족 소통 서비스, 모바일 앱" tone="black">
-            할머니·할아버지가 버튼 몇 번으로 가족에게 마음을 전할 수 있는 서비스입니다.<br />
-            멀리 있는 가족도 사진과 메시지로 일상을 나눌 수 있도록 돕습니다.
+          <ProjectCard title="Design Baum" category="가상 프로젝트 · 브랜드 웹사이트" tone="black">
+            디자인 스튜디오의 작업과 철학을 한 화면에서 살펴볼 수 있는 웹사이트입니다.
           </ProjectCard>
         </div>
       </div>

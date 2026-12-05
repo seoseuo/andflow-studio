@@ -7,7 +7,6 @@
   const menuToggle = document.querySelector(".menu-toggle");
   const logo = document.querySelector("header > a");
   const mobile = matchMedia("(max-width: 700px)");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const routeData = JSON.parse(document.getElementById("studio-routes").textContent);
   const transitionDuration = 3000;
   let current = routeIndex();
@@ -19,7 +18,7 @@
   let directionDistance = 0;
 
   // Each page has its own scroll container, so reveals must observe that container.
-  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  if ("IntersectionObserver" in window) {
     sections.forEach((section) => {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(({ target, isIntersecting }) => {
@@ -30,7 +29,7 @@
         });
       }, { root: section, rootMargin: "0px 0px -5% 0px", threshold: 0.08 });
 
-      section.querySelectorAll(".home-intro p, .info-row, .portfolio h2, .portfolio-group, .project-card, .custom-intro, .inquiry-link, .principle-grid li, .contact-page > *").forEach((element) => {
+      section.querySelectorAll(".home-intro p, .info-row, .portfolio h2, .portfolio-landscape, .portfolio-portrait, .portfolio-copy, .project-card, .custom-intro, .inquiry-link, .principle-grid li, .contact-page > *").forEach((element) => {
         element.classList.add("reveal");
         observer.observe(element);
       });
@@ -118,7 +117,7 @@
 
     const previous = current;
     const changed = next !== previous;
-    const transition = changed && animate && !reducedMotion.matches;
+    const transition = changed && animate;
     clearTimeout(transitionTimer);
     clearTimeout(headerTimer);
     finishTransition();
@@ -156,7 +155,10 @@
       transitionTimer = setTimeout(finishTransition, transitionDuration);
     }
 
-    if (!transition) updateActiveLink(next);
+    if (!transition) {
+      header.dataset.page = names[next];
+      updateActiveLink(next);
+    }
     closeMenu();
     updateMetadata(next);
   }
@@ -205,11 +207,6 @@
   mobile.addEventListener("change", () => {
     resetHeader();
     show(routeIndex(), { animate: false });
-  });
-  reducedMotion.addEventListener("change", () => {
-    clearTimeout(transitionTimer);
-    clearTimeout(headerTimer);
-    finishTransition();
   });
   show(current, { animate: false });
 })();

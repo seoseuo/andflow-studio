@@ -80,6 +80,23 @@
   overflow-wrap: anywhere;
 }
 
+.estimate-intro {
+  max-width: 760px;
+  margin-bottom: 58px;
+}
+
+.estimate-intro h1 {
+  font-size: clamp(30px, 4.5vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.estimate-intro p {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
 /* 2. 선택 카드와 수량 입력 */
 .estimate-options {
   min-width: 0;
@@ -382,6 +399,14 @@
 
   .estimate-options {
     margin-top: 53px;
+  }
+
+  .estimate-intro {
+    margin-bottom: 42px;
+  }
+
+  .estimate-intro p {
+    font-size: 15px;
   }
 
   .estimate-options legend {

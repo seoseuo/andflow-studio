@@ -233,14 +233,25 @@ test("browser back updates the page even when Next replaces the custom history m
 });
 
 
-test("mobile reduced motion switches immediately without overlapping slides", () => {
+test("mobile keeps page and header animations when reduced motion is enabled", () => {
   const s = setup(true, true);
-  s.fire(s.links[3], "click");
-  assert.equal(s.location.pathname, "/contact/");
-  assert.ok(s.sections.every(section => !section.classes.has("route-exiting")));
-  assert.ok(s.sections.every(section => !section.classes.has("route-entering")));
   s.fire(s.links[1], "click");
   assert.equal(s.location.pathname, "/products/");
+  assert.ok(s.sections[0].classes.has("route-exiting"));
+  assert.ok(s.sections[1].classes.has("route-entering"));
+  assert.ok(s.node("header").classes.has("header-switching"));
+  assert.equal(s.node("header").dataset.page, "home");
+  s.tick(1000);
+  assert.equal(s.node("header").dataset.page, "inHouseServices");
+  s.tick(2000);
+
+  s.fire(s.node("header > a"), "click");
+  assert.equal(s.location.pathname, "/");
+  assert.ok(s.sections[0].classes.has("route-entering"));
+  s.tick(1000);
+  assert.equal(s.node("header").dataset.page, "home");
+  s.tick(2000);
+  assert.ok(!s.node("header").classes.has("header-switching"));
 });
 
 test("mobile ignores repeated clicks during a fade, then accepts the next route", () => {
