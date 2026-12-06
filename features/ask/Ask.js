@@ -7,7 +7,7 @@ import SiteFooter from "../shared/SiteFooter";
 export default function Ask() {
   const nextFeatureId = useRef(1);
   const [features, setFeatures] = useState([{ id: 0, value: "" }]);
-  const [form, setForm] = useState({ name: "", email: "", project: "", idea: "", reference: "", budget: "", schedule: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", project: "", idea: "", reference: "", budget: "", schedule: "" });
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState("");
 
@@ -21,6 +21,7 @@ export default function Ask() {
     const lines = [
       `이름: ${form.name}`,
       `이메일: ${form.email}`,
+      `전화번호: ${form.phone.trim() || "미입력"}`,
       `회사·프로젝트·브랜드·개인 이름: ${form.project}`,
       "",
       "만들고 싶은 것",
@@ -123,6 +124,7 @@ export default function Ask() {
               <div className="ask-two-columns">
                 <label className="ask-field">이름 <span className="ask-required">필수</span><input required autoComplete="name" value={form.name} onChange={(event) => update("name", event.target.value)} placeholder="성함" maxLength={80} /></label>
                 <label className="ask-field">이메일 <span className="ask-required">필수</span><input required type="email" autoComplete="email" value={form.email} onChange={(event) => update("email", event.target.value)} placeholder="you@example.com" maxLength={120} /></label>
+                <label className="ask-field">전화번호 <span>선택</span><input type="tel" autoComplete="tel" value={form.phone} onChange={(event) => update("phone", event.target.value)} placeholder="010-0000-0000" maxLength={30} /></label>
               </div>
             </section>
             <div className="ask-submit">

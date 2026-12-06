@@ -1,6 +1,6 @@
 export const contact = {
   email: "andflow.studio.dev@gmail.com",
-  instagramUrl: "https://instagram.com/andflow.studio",
+  instagramUrl: "https://www.instagram.com/andflow.studio/",
   instagramHandle: "@andflow.studio",
 };
 export const siteUrl = (

@@ -2,7 +2,7 @@
   const names = ["home", "inHouseServices", "customWorks", "contact"];
   const paths = ["/", "/products/", "/services/", "/contact/"];
   const sections = [...document.querySelectorAll("main > section")];
-  const links = [...document.querySelectorAll("nav a")];
+  const links = [...document.querySelectorAll(".studio-header nav a")];
   const header = document.querySelector("header");
   const menuToggle = document.querySelector(".menu-toggle");
   const logo = document.querySelector("header > a");
@@ -180,6 +180,22 @@
   document.querySelectorAll("[data-route]").forEach((link) => {
     const index = paths.indexOf(new URL(link.href, location.href).pathname);
     if (index >= 0) bindRoute(link, index);
+  });
+
+  const emailLink = document.querySelector(".contact-email");
+  const emailToast = document.querySelector(".contact-toast");
+  let emailToastTimer;
+  emailLink?.addEventListener("click", async (event) => {
+    event.preventDefault();
+    try {
+      await navigator.clipboard.writeText(emailLink.dataset.email);
+      emailToast.textContent = `${emailLink.dataset.email}이 복사되었습니다.`;
+      emailToast.classList.add("is-visible");
+      clearTimeout(emailToastTimer);
+      emailToastTimer = setTimeout(() => emailToast.classList.remove("is-visible"), 2600);
+    } catch {
+      window.location.href = emailLink.href;
+    }
   });
 
   menuToggle.addEventListener("click", () => {

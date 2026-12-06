@@ -517,6 +517,27 @@
   color: #080808;
 }
 
+.contact-toast {
+  position: fixed;
+  z-index: 20;
+  right: 24px;
+  bottom: 24px;
+  max-width: calc(100vw - 48px);
+  padding: 14px 20px;
+  border: 1px solid #fff;
+  background: #080808;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.contact-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* 9. 모바일 — 700px 이하 */
 @media (max-width: 700px) {
   .studio-page {

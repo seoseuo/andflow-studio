@@ -150,8 +150,9 @@ export function ContactSection({ active }) {
           <nav className="contact-links" aria-label="연락 채널">
             <a href={contact.instagramUrl} target="_blank" rel="noreferrer"><span>Instagram</span><span aria-hidden="true">↗</span></a>
             <a href="https://pf.kakao.com/_epZxmX" target="_blank" rel="noreferrer"><span>KakaoTalk</span><span aria-hidden="true">↗</span></a>
-            <a href={`mailto:${contact.email}`}><span>E-mail</span><span aria-hidden="true">↗</span></a>
+            <a className="contact-email" href={`mailto:${contact.email}`} data-email={contact.email}><span>E-mail</span><span aria-hidden="true">↗</span></a>
           </nav>
+          <p className="contact-toast" role="status" aria-live="polite" />
 
       </div>
     </PageSection>
