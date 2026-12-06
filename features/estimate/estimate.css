@@ -9,6 +9,7 @@
   min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
+  font-weight: var(--font-body);
 }
 
 .estimate-header {
@@ -20,7 +21,7 @@
   justify-content: center;
   gap: 48px;
   height: 84px;
-  padding: 0 max(36px, calc((100% - 1320px) / 2));
+  padding-inline: 50px;
   background: #fff;
   backdrop-filter: blur(18px);
 }
@@ -36,14 +37,14 @@
 
 .estimate-header .header-logo {
   display: block;
-  width: 126px;
+  width: 160px;
   height: auto;
   mix-blend-mode: multiply;
 }
 
 .estimate-back {
   position: absolute;
-  left: max(36px, calc((100% - 1320px) / 2));
+  left: 50px;
   top: 50%;
   display: inline-flex;
   align-items: center;
@@ -67,11 +68,11 @@
 }
 
 .estimate-main {
-  padding: clamp(62px, 8vh, 110px) 36px 110px;
+  padding: clamp(62px, 8vh, 110px) 50px 110px;
 }
 
 .estimate-layout {
-  width: min(100%, 1000px);
+  width: 100%;
   margin: 0 auto;
 }
 
@@ -86,6 +87,7 @@
 }
 
 .estimate-intro h1 {
+  font-weight: var(--font-heading);
   font-size: clamp(30px, 4.5vw, 52px);
   line-height: 1.15;
   letter-spacing: -0.045em;
@@ -114,7 +116,7 @@
   margin: 0 0 20px;
   padding: 0;
   font-size: clamp(23px, 2.8vw, 32px);
-  font-weight: 600;
+  font-weight: var(--font-heading);
   letter-spacing: -0.045em;
 }
 
@@ -126,22 +128,22 @@
 
 .option-card {
   min-width: 0;
-  min-height: 88px;
+  min-height: 100px;
   padding: 22px 24px;
-  border: 1px solid var(--estimate-line);
-  border-radius: 20px;
+  border: 1px solid #c6c6c8;
+  border-radius: 12px;
   background: #fff;
   color: var(--ink);
   transition: border-color 0.18s, background-color 0.18s;
 }
 
 .option-card:has(input:checked) {
-  border-color: var(--estimate-teal);
-  box-shadow: inset 0 0 0 1px var(--teal);
+  border: 2px solid var(--teal);
+  box-shadow: none;
 }
 
 .option-card:has(:focus-visible) {
-  outline: 2px solid var(--estimate-teal);
+  outline: 2px solid var(--teal);
   outline-offset: 3px;
 }
 
@@ -207,7 +209,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--teal);
+  border: 1px solid #8e8e93;
   border-radius: 50%;
   background: transparent;
   color: var(--teal);
@@ -310,7 +312,7 @@
 .summary-heading h2 {
   margin: 0;
   font-size: 17px;
-  font-weight: 600;
+  font-weight: var(--font-heading);
   white-space: nowrap;
 }
 
@@ -333,11 +335,14 @@
   min-height: 48px;
   margin-left: auto;
   padding: 12px 24px;
-  border: 1px solid var(--teal);
+  border: 1px solid #000;
   border-radius: 999px;
-  background: var(--teal);
-  color: #fff;
+  background: #fff;
+  color: #000;
+  transition: background-color .18s ease, color .18s ease;
 }
+
+.summary-inquiry:hover { background: #000; color: #fff; }
 
 .estimate-page .site-footer {
   border-top: 1px solid var(--line);
@@ -381,7 +386,7 @@
   }
 
   .estimate-header .header-logo {
-    width: 92px;
+    width: 136px;
   }
 
   .estimate-back {

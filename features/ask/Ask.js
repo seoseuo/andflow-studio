@@ -131,6 +131,14 @@ export default function Ask() {
               <p className="ask-status" role="status" aria-live="polite">{status}</p>
             </div>
           </form>
+          <aside className="ask-workflow" aria-labelledby="ask-workflow-title">
+            <h2 id="ask-workflow-title">문의부터 다음 단계까지</h2>
+            <ol>
+              <li><span>01</span><div><h3>요청을 남겨주세요</h3><p>아이디어와 필요한 내용을 편하게 적어 보내주세요.</p></div></li>
+              <li><span>02</span><div><h3>내용을 검토합니다</h3><p>목적과 예산, 필요한 기능을 확인합니다.</p></div></li>
+              <li><span>03</span><div><h3>24시간 이내 연락드립니다</h3><p>검토 후 이메일로 다음 단계와 상담 일정을 안내합니다.</p></div></li>
+            </ol>
+          </aside>
         </div>
       </main>
       <SiteFooter theme="light" />

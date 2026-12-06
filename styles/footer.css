@@ -1,9 +1,15 @@
 /* Studio와 견적 화면이 함께 사용하는 푸터. theme에 따라 로고와 배경을 맞춥니다. */
 .site-footer {
+  --footer-gutter: 50px;
   background: var(--footer-background);
   color: var(--footer-text);
   font-size: 14px;
   line-height: 1.4;
+}
+
+.site-footer,
+.site-footer * {
+  font-size: 13px !important;
 }
 
 .footer-light {
@@ -24,7 +30,7 @@
 .footer-inner {
   display: grid;
   gap: 10px;
-  width: min(var(--footer-width, 1320px), calc(100% - var(--footer-gutter, 36px) * 2));
+  width: calc(100% - var(--footer-gutter, 50px) * 2);
   margin-inline: auto;
   padding-block: 36px 24px;
   border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
@@ -32,7 +38,7 @@
 
 .footer-logo {
   display: block;
-  width: min(100%, 280px);
+  width: min(100%, 120px);
   height: auto;
   margin-bottom: 10px;
 }

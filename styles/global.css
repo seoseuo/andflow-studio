@@ -1,14 +1,28 @@
+@font-face {
+  font-family: "PretendardVariable";
+  src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 930;
+  font-display: swap;
+}
+
 :root {
+  --font-body: 300;
+  --font-heading: 600;
   --paper: #fff;
   --ink: #111411;
   --muted: #5d625e;
   --teal: #007f7b;
   --line: #d5d8d3;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Helvetica Neue", "Malgun Gothic", "Noto Sans KR", Arial, sans-serif;
+  font-family: "PretendardVariable", "Apple SD Gothic Neo", sans-serif;
 }
 
 * {
   box-sizing: border-box;
+}
+
+body,
+body * {
+  font-size: 14px !important;
 }
 
 .visually-hidden {
